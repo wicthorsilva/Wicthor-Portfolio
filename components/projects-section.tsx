@@ -9,8 +9,7 @@ const projects = [
     type: "Sistema de Gestão",
     description: "Plataforma completa de gerenciamento para relojoaria, integrando controle de ordens de serviço, vendas, estoque e geração de relatórios. Solução desenvolvida para otimizar operações e aumentar a eficiência do negócio.",
     stack: ["React", "TypeScript", "Material UI", "Node.js", "TypeORM", "PostgreSQL"],
-    github: "#",
-    demo: "#",
+
     featured: true,
   },
   {
@@ -18,8 +17,7 @@ const projects = [
     type: "Sistema Empresarial",
     description: "Sistema interno para monitoramento de produtividade industrial. Realiza registro de operações por colaborador, cálculo de métricas em tempo real, cards de resumo individual e dashboard gerencial com visão completa da operação.",
     stack: ["React", "TypeScript", "Material UI", "Node.js", "TypeORM", "PostgreSQL", "Docker"],
-    github: "#",
-    demo: "#",
+
     featured: true,
   },
   {
@@ -27,8 +25,7 @@ const projects = [
     type: "Gestão de Chamados",
     description: "Plataforma de suporte técnico interno com abertura de chamados por setores, acompanhamento em tempo real via WebSocket, histórico de interações e gestão completa de tickets para equipes de TI.",
     stack: ["React", "TypeScript", "Material UI", "Node.js", "TypeORM", "PostgreSQL", "Socket.IO"],
-    github: "#",
-    demo: "#",
+
     featured: true,
   },
   {
@@ -36,8 +33,7 @@ const projects = [
     type: "Monitoramento de Rede",
     description: "Ferramenta de escaneamento e monitoramento de infraestrutura de rede. Oferece visibilidade de ativos, identificação de dispositivos conectados e análise de segurança para ambientes corporativos.",
     stack: ["React", "TypeScript", "CSS", "Node.js", "TypeORM", "Python", "nmap"],
-    github: "#",
-    demo: "#",
+
     featured: false,
   },
   {
@@ -45,8 +41,7 @@ const projects = [
     type: "Landing Page",
     description: "Página de conversão desenvolvida com foco em apresentação de serviços e captação de leads. Design moderno e otimizado para performance e SEO.",
     stack: ["React", "TypeScript", "CSS"],
-    github: "#",
-    demo: "#",
+
     featured: false,
   },
   {
@@ -54,8 +49,7 @@ const projects = [
     type: "Site Institucional",
     description: "Site institucional para barbearia com presença digital completa. Apresentação de serviços, galeria de trabalhos e integração com sistema de agendamento online.",
     stack: ["HTML", "CSS", "JavaScript"],
-    github: "#",
-    demo: "#",
+
     featured: false,
   },
 ]
@@ -67,7 +61,7 @@ export function ProjectsSection() {
   return (
     <section id="projetos" className="py-24 relative">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--glow)_0%,_transparent_50%)] opacity-30" />
-      
+
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-3xl mx-auto text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
@@ -88,7 +82,7 @@ export function ProjectsSection() {
             >
               {/* Gradient Overlay */}
               <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl" />
-              
+
               <div className="relative z-10 flex flex-col h-full">
                 {/* Header */}
                 <div className="flex items-start justify-between mb-4">
@@ -104,7 +98,7 @@ export function ProjectsSection() {
                 <h3 className="text-xl font-bold text-foreground mb-3">
                   {project.title}
                 </h3>
-                
+
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-grow">
                   {project.description}
                 </p>
@@ -126,7 +120,7 @@ export function ProjectsSection() {
                   )}
                 </div>
 
-                {/* Actions */}
+                {/* Actions 
                 <div className="flex gap-3 mt-auto">
                   <Button
                     asChild
@@ -149,7 +143,7 @@ export function ProjectsSection() {
                       Demo
                     </a>
                   </Button>
-                </div>
+                </div>*/}
               </div>
             </div>
           ))}
@@ -164,6 +158,7 @@ export function ProjectsSection() {
             >
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs text-primary font-medium">{project.type}</span>
+                {/*
                 <div className="flex gap-2">
                   <a
                     href={project.github}
@@ -184,12 +179,13 @@ export function ProjectsSection() {
                     <ExternalLink className="w-4 h-4" />
                   </a>
                 </div>
+*/}
               </div>
-              
+
               <h3 className="text-lg font-semibold text-foreground mb-2">
                 {project.title}
               </h3>
-              
+
               <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
                 {project.description}
               </p>
