@@ -58,7 +58,7 @@ export function Navbar() {
 
           <div className="hidden md:flex items-center gap-4">
             <a
-              href="#"
+              href="https://github.com/wicthorsilva"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -107,7 +107,7 @@ export function Navbar() {
             ))}
             <div className="flex gap-4 pt-4 border-t border-border">
               <a
-                href="#"
+                href="https://github.com/wicthorsilva"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 text-muted-foreground hover:text-foreground transition-colors"

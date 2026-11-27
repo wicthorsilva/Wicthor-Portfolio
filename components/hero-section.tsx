@@ -73,7 +73,7 @@ export function HeroSection() {
 
             <div className="flex items-center gap-4 pt-4">
               <a
-                href="#"
+                href="https://github.com/wicthorsilva"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-lg bg-secondary/50 border border-border text-muted-foreground hover:text-foreground hover:border-primary/50 transition-all"

@@ -1,60 +1,110 @@
 "use client"
 
-import { ExternalLink, Github, Layers } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useState } from "react"
+import { Check, Images, Layers, Sparkles } from "lucide-react"
+import { projects, type Project } from "@/lib/projects"
+import { ProjectGallery } from "@/components/project-gallery"
 
-const projects = [
-  {
-    title: "Galego Relojoeiro",
-    type: "Sistema de Gestão",
-    description: "Plataforma completa de gerenciamento para relojoaria, integrando controle de ordens de serviço, vendas, estoque e geração de relatórios. Solução desenvolvida para otimizar operações e aumentar a eficiência do negócio.",
-    stack: ["React", "TypeScript", "Material UI", "Node.js", "TypeORM", "PostgreSQL"],
+function OrionPreview() {
+  return (
+    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--glow)_0%,_transparent_60%)] p-5 flex flex-col justify-end gap-3 font-mono text-xs">
+      <div className="flex items-center gap-2 text-muted-foreground mb-auto">
+        <Sparkles className="w-4 h-4 text-primary" />
+        orion · core-api
+      </div>
+      <div className="self-end max-w-[80%] rounded-xl rounded-br-sm bg-primary/15 border border-primary/30 px-3 py-2 text-foreground">
+        Marca reunião com o fornecedor amanhã às 15h e me lembra 30 min antes.
+      </div>
+      <div className="self-start flex flex-wrap gap-1.5">
+        <span className="px-2 py-0.5 rounded bg-secondary/70 border border-border text-muted-foreground">
+          → calendar.createEvent
+        </span>
+        <span className="px-2 py-0.5 rounded bg-secondary/70 border border-border text-muted-foreground">
+          → reminders.create
+        </span>
+      </div>
+      <div className="self-start max-w-[85%] rounded-xl rounded-bl-sm bg-card border border-border px-3 py-2 text-muted-foreground">
+        Pronto: reunião criada para amanhã, 15:00–16:00, e lembrete às 14:30.
+        <span className="inline-block w-1.5 h-3.5 ml-1 align-middle bg-primary animate-pulse" />
+      </div>
+    </div>
+  )
+}
 
-    featured: true,
-  },
-  {
-    title: "Controle de Produção",
-    type: "Sistema Empresarial",
-    description: "Sistema interno para monitoramento de produtividade industrial. Realiza registro de operações por colaborador, cálculo de métricas em tempo real, cards de resumo individual e dashboard gerencial com visão completa da operação.",
-    stack: ["React", "TypeScript", "Material UI", "Node.js", "TypeORM", "PostgreSQL", "Docker"],
+function FeaturedCard({ project, onOpen }: { project: Project; onOpen: (p: Project, i: number) => void }) {
+  const cover = project.images?.[0]
 
-    featured: true,
-  },
-  {
-    title: "Sistema Help Desk",
-    type: "Gestão de Chamados",
-    description: "Plataforma de suporte técnico interno com abertura de chamados por setores, acompanhamento em tempo real via WebSocket, histórico de interações e gestão completa de tickets para equipes de TI.",
-    stack: ["React", "TypeScript", "Material UI", "Node.js", "TypeORM", "PostgreSQL", "Socket.IO"],
+  return (
+    <article className="group relative rounded-2xl bg-card border border-border hover:border-primary/50 transition-all duration-300 flex flex-col overflow-hidden">
+      <div className="relative aspect-[16/9] border-b border-border bg-secondary/30 overflow-hidden">
+        {cover ? (
+          <button
+            type="button"
+            onClick={() => onOpen(project, 0)}
+            className="absolute inset-0 w-full h-full cursor-zoom-in"
+            aria-label={`Ver telas do ${project.title}`}
+          >
+            <img
+              src={cover.src}
+              alt={`${project.title}: ${cover.caption}`}
+              loading="lazy"
+              className="w-full h-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-background/85 border border-border text-xs text-foreground backdrop-blur">
+              <Images className="w-3.5 h-3.5 text-primary" />
+              {project.images!.length} telas
+            </span>
+          </button>
+        ) : (
+          <OrionPreview />
+        )}
+      </div>
 
-    featured: true,
-  },
-  {
-    title: "NetSentinel",
-    type: "Monitoramento de Rede",
-    description: "Ferramenta de escaneamento e monitoramento de infraestrutura de rede. Oferece visibilidade de ativos, identificação de dispositivos conectados e análise de segurança para ambientes corporativos.",
-    stack: ["React", "TypeScript", "CSS", "Node.js", "TypeORM", "Python", "nmap"],
+      <div className="relative p-6 flex flex-col flex-grow">
+        <div className="flex flex-wrap items-center gap-2 mb-3">
+          <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
+            {project.type}
+          </span>
+          {project.status && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/50 border border-border text-xs text-muted-foreground">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+              {project.status}
+            </span>
+          )}
+        </div>
 
-    featured: false,
-  },
-  {
-    title: "Landing Page HelpTep",
-    type: "Landing Page",
-    description: "Página de conversão desenvolvida com foco em apresentação de serviços e captação de leads. Design moderno e otimizado para performance e SEO.",
-    stack: ["React", "TypeScript", "CSS"],
+        <h3 className="text-2xl font-bold text-foreground mb-3">{project.title}</h3>
 
-    featured: false,
-  },
-  {
-    title: "Landing Page BarberLup",
-    type: "Site Institucional",
-    description: "Site institucional para barbearia com presença digital completa. Apresentação de serviços, galeria de trabalhos e integração com sistema de agendamento online.",
-    stack: ["HTML", "CSS", "JavaScript"],
+        <p className="text-muted-foreground text-sm leading-relaxed mb-5">{project.description}</p>
 
-    featured: false,
-  },
-]
+        {project.highlights && (
+          <ul className="space-y-2 mb-6">
+            {project.highlights.map((item) => (
+              <li key={item} className="flex gap-2 text-sm text-muted-foreground">
+                <Check className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="flex flex-wrap gap-2 mt-auto">
+          {project.stack.map((tech) => (
+            <span
+              key={tech}
+              className="px-2 py-1 rounded-md bg-secondary/50 border border-border text-xs text-muted-foreground"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </article>
+  )
+}
 
 export function ProjectsSection() {
+  const [gallery, setGallery] = useState<{ project: Project; index: number } | null>(null)
   const featuredProjects = projects.filter((p) => p.featured)
   const otherProjects = projects.filter((p) => !p.featured)
 
@@ -69,133 +119,37 @@ export function ProjectsSection() {
           </h2>
           <div className="w-20 h-1 bg-primary mx-auto rounded-full mb-6" />
           <p className="text-muted-foreground text-lg">
-            Soluções desenvolvidas para resolver problemas reais de empresas
+            Sistemas em uso por empresas reais e produtos próprios. Clique nas imagens para ver as telas.
           </p>
         </div>
 
-        {/* Featured Projects */}
-        <div className="grid lg:grid-cols-3 gap-6 mb-12">
-          {featuredProjects.map((project, index) => (
-            <div
-              key={index}
-              className="group relative p-6 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all duration-300 flex flex-col"
-            >
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl" />
-
-              <div className="relative z-10 flex flex-col h-full">
-                {/* Header */}
-                <div className="flex items-start justify-between mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <Layers className="w-6 h-6 text-primary" />
-                  </div>
-                  <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
-                    {project.type}
-                  </span>
-                </div>
-
-                {/* Content */}
-                <h3 className="text-xl font-bold text-foreground mb-3">
-                  {project.title}
-                </h3>
-
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-grow">
-                  {project.description}
-                </p>
-
-                {/* Stack */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.stack.slice(0, 5).map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-1 rounded-md bg-secondary/50 border border-border text-xs text-muted-foreground"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.stack.length > 5 && (
-                    <span className="px-2 py-1 rounded-md bg-secondary/50 border border-border text-xs text-muted-foreground">
-                      +{project.stack.length - 5}
-                    </span>
-                  )}
-                </div>
-
-                {/* Actions 
-                <div className="flex gap-3 mt-auto">
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="sm"
-                    className="flex-1 border-border hover:border-primary/50"
-                  >
-                    <a href={project.github} target="_blank" rel="noopener noreferrer">
-                      <Github className="w-4 h-4 mr-2" />
-                      Código
-                    </a>
-                  </Button>
-                  <Button
-                    asChild
-                    size="sm"
-                    className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
-                  >
-                    <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="w-4 h-4 mr-2" />
-                      Demo
-                    </a>
-                  </Button>
-                </div>*/}
-              </div>
-            </div>
+        <div className="grid lg:grid-cols-2 gap-6 mb-16">
+          {featuredProjects.map((project) => (
+            <FeaturedCard
+              key={project.slug}
+              project={project}
+              onOpen={(p, index) => setGallery({ project: p, index })}
+            />
           ))}
         </div>
 
-        {/* Other Projects */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {otherProjects.map((project, index) => (
+        <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2">
+          <Layers className="w-5 h-5 text-primary" />
+          Outros projetos
+        </h3>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {otherProjects.map((project) => (
             <div
-              key={index}
-              className="group p-5 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300"
+              key={project.slug}
+              className="group p-5 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-300 flex flex-col"
             >
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs text-primary font-medium">{project.type}</span>
-                {/*
-                <div className="flex gap-2">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-1.5 text-muted-foreground hover:text-foreground transition-colors"
-                    aria-label="Ver código no GitHub"
-                  >
-                    <Github className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-1.5 text-muted-foreground hover:text-foreground transition-colors"
-                    aria-label="Ver demonstração"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                </div>
-*/}
-              </div>
-
-              <h3 className="text-lg font-semibold text-foreground mb-2">
-                {project.title}
-              </h3>
-
-              <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
-                {project.description}
-              </p>
-
+              <span className="text-xs text-primary font-medium mb-3">{project.type}</span>
+              <h4 className="text-lg font-semibold text-foreground mb-2">{project.title}</h4>
+              <p className="text-sm text-muted-foreground mb-4 flex-grow">{project.description}</p>
               <div className="flex flex-wrap gap-1.5">
                 {project.stack.slice(0, 4).map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2 py-0.5 rounded text-xs text-muted-foreground bg-secondary/30"
-                  >
+                  <span key={tech} className="px-2 py-0.5 rounded text-xs text-muted-foreground bg-secondary/30">
                     {tech}
                   </span>
                 ))}
@@ -204,6 +158,12 @@ export function ProjectsSection() {
           ))}
         </div>
       </div>
+
+      <ProjectGallery
+        project={gallery?.project ?? null}
+        startIndex={gallery?.index ?? 0}
+        onClose={() => setGallery(null)}
+      />
     </section>
   )
 }

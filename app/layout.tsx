@@ -15,8 +15,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'Wicthor Silva | Desenvolvedor Full Stack',
-  description: 'Desenvolvedor Full Stack focado em construir sistemas reais, escaláveis e eficientes. Especialista em React, Node.js, TypeScript e soluções de alto impacto.',
-  keywords: ['Desenvolvedor Full Stack', 'React', 'Node.js', 'TypeScript', 'Desenvolvimento Web'],
+  description: 'Desenvolvedor Full Stack focado em construir sistemas reais, escaláveis e eficientes. Especialista em React, Node.js, TypeScript, PostgreSQL e integrações com IA.',
+  keywords: ['Desenvolvedor Full Stack', 'React', 'Node.js', 'TypeScript', 'PostgreSQL', 'IA', 'Desenvolvimento Web'],
   authors: [{ name: 'Wicthor Silva' }],
   generator: 'Next.js',
   icons: {

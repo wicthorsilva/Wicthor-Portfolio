@@ -6,7 +6,8 @@ import {
   Database, 
   Wrench,
   Globe,
-  Palette
+  Palette,
+  Sparkles
 } from "lucide-react"
 
 const skillCategories = [
@@ -26,7 +27,13 @@ const skillCategories = [
     title: "Backend",
     icon: Server,
     color: "from-green-500 to-emerald-500",
-    skills: ["Node.js", "TypeORM", "Socket.IO", "REST APIs"],
+    skills: ["Node.js", "Express", "TypeORM", "Zod", "REST APIs", "Socket.IO", "SSE", "OAuth 2.0"],
+  },
+  {
+    title: "IA & Integrações",
+    icon: Sparkles,
+    color: "from-teal-400 to-cyan-500",
+    skills: ["OpenAI API", "Agentes com ferramentas", "MCP", "Text-to-Speech", "Google APIs"],
   },
   {
     title: "Banco de Dados",
@@ -38,7 +45,7 @@ const skillCategories = [
     title: "DevOps & Tools",
     icon: Wrench,
     color: "from-purple-500 to-violet-500",
-    skills: ["Docker", "Git", "WordPress"],
+    skills: ["Docker", "Docker Compose", "Git", "Tailscale", "WordPress"],
   },
   {
     title: "Outros",

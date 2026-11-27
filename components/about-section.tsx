@@ -50,7 +50,8 @@ export function AboutSection() {
             
             <p className="text-lg text-muted-foreground leading-relaxed">
               Ao longo da minha carreira, desenvolvi sistemas completos que otimizam operações 
-              empresariais, desde aplicações de gestão até ferramentas de automação. Meu 
+              empresariais, desde um ERP em operação numa loja real até um assistente com IA
+              integrado ao Google e a ferramentas externas via MCP. Meu
               diferencial está na capacidade de unir frontend, backend e banco de dados para 
               criar produtos que realmente fazem a diferença.
             </p>
