@@ -1,7 +1,16 @@
 "use client"
 
-import { Mail, MapPin, Send, Github, Linkedin } from "lucide-react"
+import { Mail, MapPin, Send, Github, Linkedin, MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { contact } from "@/lib/contact"
+
+const contactItems = [
+  { icon: Mail, label: "E-mail", value: contact.email, href: `mailto:${contact.email}` },
+  { icon: MessageCircle, label: "WhatsApp", value: contact.phone, href: contact.whatsappUrl },
+  { icon: Linkedin, label: "LinkedIn", value: contact.linkedinLabel, href: contact.linkedinUrl },
+  { icon: Github, label: "GitHub", value: contact.githubLabel, href: contact.githubUrl },
+  { icon: MapPin, label: "Localização", value: "Brasil • Disponível para remoto" },
+]
 
 export function ContactSection() {
   return (
@@ -30,54 +39,27 @@ export function ContactSection() {
                 </h3>
                 
                 <div className="space-y-4">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-5 h-5 text-primary" />
+                  {contactItems.map((item) => (
+                    <div key={item.label} className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <item.icon className="w-5 h-5 text-primary" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm text-muted-foreground">{item.label}</p>
+                        {item.href ? (
+                          <a
+                            href={item.href}
+                            {...(item.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                            className="text-foreground hover:text-primary transition-colors break-all"
+                          >
+                            {item.value}
+                          </a>
+                        ) : (
+                          <p className="text-foreground">{item.value}</p>
+                        )}
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">E-mail</p>
-                      <a 
-                        href="mailto:contato@wicthorsilva.dev" 
-                        className="text-foreground hover:text-primary transition-colors"
-                      >
-                        contato@wicthorsilva.dev
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Localização</p>
-                      <p className="text-foreground">Brasil • Disponível para remoto</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-border">
-                  <p className="text-sm text-muted-foreground mb-4">Redes Sociais</p>
-                  <div className="flex gap-3">
-                    <a
-                      href="https://github.com/wicthorsilva"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-3 rounded-lg bg-secondary/50 border border-border text-muted-foreground hover:text-foreground hover:border-primary/50 transition-all"
-                      aria-label="GitHub"
-                    >
-                      <Github className="w-5 h-5" />
-                    </a>
-                    <a
-                      href="#"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-3 rounded-lg bg-secondary/50 border border-border text-muted-foreground hover:text-foreground hover:border-primary/50 transition-all"
-                      aria-label="LinkedIn"
-                    >
-                      <Linkedin className="w-5 h-5" />
-                    </a>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -106,7 +88,7 @@ export function ContactSection() {
                     size="lg"
                     className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
                   >
-                    <a href="mailto:contato@wicthorsilva.dev">
+                    <a href={`mailto:${contact.email}`}>
                       <Mail className="w-4 h-4 mr-2" />
                       Enviar E-mail
                     </a>
@@ -118,7 +100,19 @@ export function ContactSection() {
                     size="lg"
                     className="w-full border-border hover:border-primary/50"
                   >
-                    <a href="#" target="_blank" rel="noopener noreferrer">
+                    <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                      <MessageCircle className="w-4 h-4 mr-2" />
+                      Chamar no WhatsApp
+                    </a>
+                  </Button>
+
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="lg"
+                    className="w-full border-border hover:border-primary/50"
+                  >
+                    <a href={contact.linkedinUrl} target="_blank" rel="noopener noreferrer">
                       <Linkedin className="w-4 h-4 mr-2" />
                       Conectar no LinkedIn
                     </a>
